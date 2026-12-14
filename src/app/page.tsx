@@ -809,6 +809,49 @@ export default function NimoraApp() {
             </section>
           )}
 
+          {/* Executive Streak & Shareable Progress (Tolan $1M ARR Playbook) */}
+          <section className="p-3 rounded-2xl bg-[#171330]/90 border border-purple-500/20 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                <span className="material-symbols-outlined text-[20px]">local_fire_department</span>
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-[#f8fafc]">
+                    {Math.max(1, completedCount)} Day Focus Streak
+                  </span>
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#bef264]/15 text-[#bef264] border border-[#bef264]/30">
+                    {progressPercent}% Score
+                  </span>
+                </div>
+                <p className="text-[10px] font-mono text-purple-200/70">
+                  {completedCount}/{totalCount} milestones completed today
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                haptics.success();
+                const shareText = `🔥 ${Math.max(1, completedCount)}-Day Executive Streak on NIMORA AI • ${progressPercent}% Focus Score (${completedCount}/${totalCount} milestones done). Plan smarter at https://nimora-ai.vercel.app`;
+                if (typeof navigator !== 'undefined' && navigator.share) {
+                  try {
+                    await navigator.share({ title: 'NIMORA AI Progress', text: shareText, url: 'https://nimora-ai.vercel.app' });
+                    return;
+                  } catch {}
+                }
+                if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                  await navigator.clipboard.writeText(shareText);
+                }
+              }}
+              className="px-3 py-1.5 rounded-xl bg-[#221b44] hover:bg-[#2d2459] text-[#bef264] border border-[#bef264]/30 text-[10px] font-mono font-bold tracking-wider flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer shrink-0"
+              title="Share your daily streak"
+            >
+              <span className="material-symbols-outlined text-[14px]">ios_share</span>
+              <span>SHARE</span>
+            </button>
+          </section>
+
           {/* Express Quick Add Inline Bar */}
           <section>
             <div className="flex items-center justify-between mb-1">
