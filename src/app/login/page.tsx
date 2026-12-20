@@ -224,9 +224,11 @@ export default function LoginPage() {
         <div className="bg-[#141815] border border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-2xl shadow-purple-950/40 space-y-6">
           {/* Brand Icon & Heading */}
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#bef264]/20 to-purple-500/20 border border-[#bef264]/40 flex items-center justify-center mx-auto text-[#bef264] shadow-lg shadow-lime-950/50">
-              <span className="material-symbols-outlined text-3xl">lock_open</span>
-            </div>
+            <img
+              src="/images/nimora-mascot.jpg"
+              alt="Nova — NIMORA AI Companion"
+              className="w-16 h-16 rounded-2xl object-cover border border-[#bef264]/50 mx-auto shadow-lg shadow-lime-950/50"
+            />
             <h1 className="text-2xl font-bold font-['Space_Grotesk'] tracking-tight text-white">
               {mode === 'signin' ? 'Sign in to NIMORA' : 'Create Your Account'}
             </h1>

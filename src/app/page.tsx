@@ -812,9 +812,11 @@ export default function NimoraApp() {
           {/* Executive Streak & Shareable Progress (Tolan $1M ARR Playbook) */}
           <section className="p-3 rounded-2xl bg-[#171330]/90 border border-purple-500/20 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
-                <span className="material-symbols-outlined text-[20px]">local_fire_department</span>
-              </div>
+              <img
+                src="/images/nimora-mascot.jpg"
+                alt="Nova — NIMORA AI Mascot"
+                className="w-10 h-10 rounded-xl object-cover border border-[#bef264]/50 shadow-[0_0_12px_rgba(190,242,100,0.2)] shrink-0"
+              />
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-[#f8fafc]">
