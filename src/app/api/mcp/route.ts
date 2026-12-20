@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { checkRateLimit } from '@/lib/rateLimit';
+import { verifySessionToken } from '@/lib/authSecurity';
 
 // In-memory server-side store (for API routes)
 interface Task {
@@ -218,6 +220,25 @@ const TOOL_DEFINITIONS = [
 
 export async function POST(req: NextRequest) {
   try {
+    const rateCheck = checkRateLimit(req, 30, 60000);
+    if (!rateCheck.success) {
+      return NextResponse.json(
+        { jsonrpc: '2.0', error: { code: -32029, message: 'Too many requests' }, id: null },
+        { status: 429 }
+      );
+    }
+
+    const cookieToken = req.cookies.get('nimora_session')?.value;
+    const authHeader = req.headers.get('authorization');
+    const bearerToken = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const session = verifySessionToken(cookieToken || bearerToken);
+    if (!session) {
+      return NextResponse.json(
+        { jsonrpc: '2.0', error: { code: -32001, message: 'Unauthorized: valid session required' }, id: null },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const { jsonrpc, method, params, id } = body;
 

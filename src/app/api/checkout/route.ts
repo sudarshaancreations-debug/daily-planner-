@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
         billingCycle,
         amountPaid: `$${amount.toFixed(2)}`,
         currency: 'USD',
-        status: 'active',
+        status: 'pending_verification',
         paymentMethodName: 'Google Play (In-App Purchase)',
         renewsAt: new Date(
           Date.now() + (billingCycle === 'annual' ? 365 : 30) * 24 * 60 * 60 * 1000
